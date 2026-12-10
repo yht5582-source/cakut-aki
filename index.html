@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>孤立腎 / CAKUT 與 AKI 臨床決策輔助(v3)</title>
+<meta name="robots" content="noindex"><title>孤立腎 / CAKUT 與 AKI 臨床決策輔助（v3.1）</title>
 <style>
 :root{--p:#0b5c7a;--bg:#f4f7f9;--ok:#1b7f4b;--warn:#b26a00;--bad:#b3261e}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:#1c2b33;line-height:1.6}
@@ -31,73 +31,96 @@ a.src:hover{text-decoration:underline}
 .legend{font-size:.82rem;color:#52636d;margin-bottom:10px}
 ol.refs{font-size:.82rem}ol.refs li{margin:2px 0}
 footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;font-size:.8rem;color:#52636d}
-@media print{nav,.nextbtn{display:none}section{display:block!important}header{background:#fff;color:#000}}
+:root{--line:#d8e3e9} [hidden]{display:none!important}
+.shell{max-width:1000px;margin:auto}.eyebrow{font-weight:700;letter-spacing:.05em}.shell h1{font-size:clamp(1.2rem,4vw,1.75rem);line-height:1.3;margin-top:5px}
+nav{justify-content:center}nav button{min-height:40px}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #006b94;outline-offset:3px}
+.card{border-color:var(--line)}.card .row>div{min-width:0}.card input,.card select{min-height:39px}.card input[type=checkbox]{min-height:0}
+.casebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 14px;background:#e9f2f6;border:1px solid #c6dae4;border-radius:10px;margin:0 0 14px}.casebar small{display:block}.actions{display:flex;flex-wrap:wrap;gap:7px}.actions .nextbtn{margin:0;min-height:40px}.casebar #casekind:not(:empty){color:#713b03;background:#fff2d1;margin-left:8px;padding:1px 7px;border-radius:4px;border:1px solid #ba8250;font-size:.8rem;font-weight:700}
+#urgent .res{margin:0 0 13px} #copyStatus:empty{display:none}.sr{position:absolute;left:-10000px}.report{padding:4px 0}.report h2{font-size:1.25rem;margin:0}.report .report-meta{color:#42545e;margin:2px 0 9px;font-size:.82rem}.report .report-alert{padding:9px 12px;border:2px solid #a52922;border-radius:6px;background:#fcece9;margin:8px 0;font-weight:700;color:#772119}.report-block{margin:0 0 9px;border:1px solid #b9ccd5;border-radius:7px;overflow:hidden}.report-block h3{background:#e7f0f4;padding:7px 10px;margin:0;color:#154b63;border-bottom:1px solid #b9ccd5}.report table{margin:0;table-layout:fixed}.report th{width:25%;background:#f3f7f8}.report th,.report td{border:0;border-bottom:1px solid #d5e1e6;overflow-wrap:anywhere}.report tr:last-child>*{border-bottom:0}.report .report-note{font-size:.79rem;color:#42545e}.report .lead{font-weight:700}.report .lead.danger{color:#a52922}.report .lead.attention{color:#815300}.report section{display:block}
+#printReport{display:none}
+@media(max-width:560px){main{padding:10px}header{padding:13px 12px}nav{gap:5px;padding:7px 6px}nav button{padding:5px 7px;min-height:35px;font-size:.8rem}.card{padding:10px 11px}.row{gap:6px}.card .row>div{flex-basis:100%}.card input,.card select{max-width:none;font-size:16px}.report th{width:29%}}
+@page{size:A4;margin:14mm}
+@media print{body{color:#18272e;background:#fff;font:10.5pt/1.45 sans-serif}body>header,body>nav,body>main,body>footer{display:none!important}#printReport{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}.report{padding:0}.report-block,.report-alert{break-inside:avoid}.report-block h3{break-after:avoid;font-size:11pt}.report table{font-size:10pt}.report th,.report td{padding:5px 8px}.report .report-note{margin-bottom:0}}
+.carry{border:1px solid #c6dbe4;border-radius:8px;background:#edf5f8;padding:9px 12px;margin:0 0 12px;font-size:.86rem}
+.carry p{margin:3px 0}.carry strong{color:#154b63}.carry .linkBtn{border:0;padding:2px 0;color:#154b63;background:none;text-decoration:underline;cursor:pointer;font:inherit}.carry .chips{display:flex;flex-wrap:wrap;gap:4px 7px;margin:5px 0}.carry .chips span{padding:2px 7px;border-radius:6px;background:white;border:1px solid #c6dbe4;overflow-wrap:anywhere}
+#sharedFields{padding:8px 10px;border:1px solid #c6dbe4;border-radius:7px;margin:10px 0}
 </style></head><body>
-<header><h1>孤立腎 / CAKUT 與急性腎損傷(AKI)臨床決策輔助</h1><p>診斷 → 鑑別病因 → 治療選擇 → 預後 → 營養 → 追蹤 → 摘要(教學用途,不能取代臨床判斷;v3)</p></header>
-<nav id="nav"></nav>
+<header><div class="shell"><p class="eyebrow">腎臟科教學工具 · v3.1</p><h1>孤立腎／CAKUT 與急性腎損傷（AKI）</h1><p>從分期、阻塞鑑別到追蹤計畫。結果供專業判讀，不自動診斷或開醫囑。</p></div></header>
+<nav id="nav" aria-label="評估步驟"></nav>
 <main>
-<p class="legend">圖例:上標 <a class="src" href="#refs">[R#]</a> 為來源(離線時連結需網路才能開啟);<span class="inf">推論</span> 表示由一般 AKI/CKD 原則推得,孤立腎無直接證據;<span class="std">標準</span> 表示標準分類數值,檢索中未直接引用。</p>
-
-<section id="s0"><div class="card"><h3>① 建立診斷:AKI 分期與時間階段</h3>
-<div class="row">
-<div><label>基線肌酐酸 (mg/dL)</label><input type="number" step="0.01" min="0" id="cr0" value="0.9"></div>
-<div><label>目前肌酐酸 (mg/dL)</label><input type="number" step="0.01" min="0" id="cr1" value="1.5"></div>
-<div><label>肌酐酸上升發生於</label><select id="hrs"><option value="48">≤48 小時</option><option value="168">≤7 天</option><option value="999">更久/不明</option></select></div>
-<div><label>尿量狀況</label><select id="uo"><option value="0">正常</option><option value="1">&lt;0.5 mL/kg/h 持續 6–12 小時</option><option value="2">&lt;0.5 mL/kg/h 持續 ≥12 小時</option><option value="3">&lt;0.3 mL/kg/h ≥24 小時,或無尿 ≥12 小時</option></select></div>
-<div><label>距離 AKI 起始天數</label><input type="number" min="0" id="days" value="2"></div>
-<div><label>已接受腎臟替代治療</label><select id="rrt0"><option value="0">否</option><option value="3">是</option></select></div>
+<div id="casebar" class="casebar">
+ <div><strong>個案工作區</strong><span id="casekind" role="status"></span><small>只在目前頁面處理。不上傳或儲存；重新整理會清空。</small></div>
+ <div class="actions"><button type="button" class="nextbtn sec" id="demo">載入虛構示範</button><button type="button" class="nextbtn sec" id="clear">清空開始新個案</button></div>
 </div>
-<div class="chk"><input type="checkbox" id="solit"><span>已知孤立腎 / 單一功能腎(先天性或後天性)</span></div>
-<button class="nextbtn" onclick="calcDx()">計算分期</button>
-<div id="dxOut"></div></div>
-<div class="card"><h3>診斷定義速查</h3>
-<table><tr><th>狀態</th><th>定義</th></tr>
-<tr><td>AKI</td><td>少尿 &gt;6 小時,或 2 天內肌酐酸上升 ≥0.3 mg/dL(KDIGO 標準值<span class="std">標準</span>),或 1 週內上升 &gt;50%{{R1}}</td></tr>
-<tr><td>AKD</td><td>AKI,或 GFR &lt;60,或腎損傷標記持續 ≤3 個月;AKI 後 7–90 天的亞急性損傷{{R1}}{{R2}}</td></tr>
-<tr><td>CKD</td><td>GFR &lt;60 或腎損傷標記持續 &gt;3 個月{{R1}}</td></tr>
-<tr><td>AKI 分期</td><td>第 2 期:肌酐酸 2–3 倍或尿量 &lt;0.5 mL/kg/h 達 12 小時;第 3 期:&gt;3 倍、或 ≥4 mg/dL(急性升 ≥0.5)、或尿量 &lt;0.3 達 24 小時、或無尿 12 小時{{R20}}<span class="std">第 1 期門檻為標準值</span>。肌酐酸分期僅適用於 7 天內的變化。</td></tr></table>
-<p class="note">肌酐酸與尿量出現較晚;NGAL(2–6 小時上升)、[TIMP-2]×[IGFBP7](4–12 小時)可輔助早期判斷,furosemide 壓力測試用於已有早期 AKI 者預測進展{{R17}}{{R17b}}。</p></div></section>
+<div id="urgent" aria-live="polite"></div>
+<section id="s0"><div class="card"><h3>① AKI 分期與時間</h3>
+<p class="note">依 KDIGO 正式指引。肌酐酸、尿量、新啟動的急性腎臟替代治療分開判讀；不確定請留白。{{R21}}</p>
+<div class="row">
+<div><label for="agegroup">年齡組</label><select id="agegroup"><option value="">請選擇</option><option value="adult">成人（≥18 歲）</option><option value="child">兒科（未滿 18 歲，非新生兒）</option><option value="neo">新生兒</option></select></div>
+<div><label for="cr0">基線肌酐酸（mg/dL）</label><input type="number" step="any" min="0.01" id="cr0" inputmode="decimal"></div>
+<div><label for="cr1">目前肌酐酸（mg/dL）</label><input type="number" step="any" min="0.01" id="cr1" inputmode="decimal"></div>
+<div><label for="hrs">這兩筆肌酐酸可確認的比較時間</label><select id="hrs"><option value="999">時間不明／尚未確認</option><option value="48">48 小時內</option><option value="168">7 天內，無法確認在 48 小時內</option><option value="long">超過 7 天</option></select></div>
+<div><label for="uo">尿量狀況（選最高符合條件）</label><select id="uo"><option value="">未評估／紀錄不足</option><option value="0">已評估，未達上述少尿條件</option><option value="1">&lt;0.5 mL/kg/h 連續 ≥6、&lt;12 小時</option><option value="2">&lt;0.5 mL/kg/h 連續 ≥12 小時</option><option value="3">&lt;0.3 mL/kg/h ≥24 小時，或無尿 ≥12 小時</option></select></div>
+<div><label for="days">距本次 AKI 起始天數（選填）</label><input type="number" min="0" step="1" id="days" inputmode="numeric"></div>
+<div><label for="rrt0">這次腎臟替代治療狀態</label><select id="rrt0"><option value="">尚未確認</option><option value="0">沒有因本次 AKI 新啟動</option><option value="3">因本次 AKI 新啟動</option><option value="maintenance">原已接受維持性透析</option></select></div>
+<div id="pedBox" hidden><label for="pedEgfr">兒科：此次 eGFR 急性下降至 &lt;35 mL/min/1.73 m²？</label><select id="pedEgfr"><option value="">未確認</option><option value="0">已評估，未符合</option><option value="3">臨床已確認符合</option></select><small>只記錄臨床已確認的急性變化；不由單次 eGFR 判定。</small></div>
+</div>
+<details id="sharedFields"><summary>可先填共用資料（後面自動帶入）</summary>
+<div class="row"><div><label for="baseWt">病前平常／團隊確認體重（kg）</label><input id="baseWt" type="number" step="any" min="0.01" inputmode="decimal"></div>
+<div><label for="baseEgfr">已知 eGFR（mL/min/1.73 m²）</label><input id="baseEgfr" type="number" step="any" min="0" inputmode="decimal"></div>
+<div><label for="baseAcr">已知尿 ACR（mg/g）</label><input id="baseAcr" type="number" step="any" min="0" inputmode="decimal"></div></div>
+<small>營養沿用體重；追蹤把已知 eGFR 與 ACR 帶入，但仍須核對是否為同次追蹤、已達穩態，以及異常持續時間。</small></details>
+<label class="chk"><input type="checkbox" id="solit"><span>已知孤立腎／單一功能腎（先天性或後天性）</span></label>
+<button class="nextbtn" type="button" onclick="calcDx()">計算分期</button>
+<div id="dxOut" aria-live="polite"></div></div>
+<div class="card"><h3>判準速查</h3>
+<table><thead><tr><th scope="col">判讀</th><th scope="col">重點</th></tr></thead><tbody>
+<tr><th scope="row">AKI</th><td>肌酐酸 48 小時內升 ≥0.3 mg/dL，或 7 天內升至 ≥1.5 倍基線，或尿量 &lt;0.5 mL/kg/h 達 6 小時。{{R21}}</td></tr>
+<tr><th scope="row">第 2／3 期</th><td>肌酐酸 2.0 至 &lt;3.0 倍為第 2 期。已符合急性肌酐酸變化時，≥3 倍或升至 ≥4.0 mg/dL 為第 3 期。也可由尿量、急性 KRT 或兒科專屬條件判第 3 期。{{R21}}</td></tr>
+<tr><th scope="row">AKD／CKD</th><td>AKI 後異常持續約 7 天至 3 個月時，評估 AKD；天數本身不是診斷。腎臟結構或功能有臨床意義的異常至少 3 個月才符合 CKD 慢性度，既有 CKD 可與 AKI 並存。{{R2}}{{R22}}</td></tr>
+</tbody></table>
+<p class="note">AKI 以 KDIGO 2012 正式版為基礎，未將 2026 公開審查草案當成正式判準。{{R21}}</p></div></section>
 
-<section id="s1"><div class="card"><h3>② 鑑別病因:勾選臨床線索</h3>
-<p class="note">孤立腎的 AKI 必須優先排除阻塞:單側阻塞在孤立腎即可造成 AKI,且超音波無水腎仍不能排除阻塞{{R5}}。</p>
+<section id="s1"><div id="carry1" class="carry" aria-label="沿用的個案資料"></div><div class="card"><h3>② 鑑別病因:勾選臨床線索</h3>
+<p class="note">勾選臨床線索，結果是待查病因，不是診斷分數。若疑似孤立腎阻塞，不等其他線索或評分。{{R5}}{{R5b}}</p>
 <div class="row"><div><b>腎前性 / 血行動力性</b>{{R7}}
-<div class="chk"><input type="checkbox" class="pre"><span>血容量不足、嘔吐腹瀉、出血、過度利尿</span></div>
-<div class="chk"><input type="checkbox" class="pre"><span>使用 NSAIDs(含 COX-2)</span></div>
-<div class="chk"><input type="checkbox" class="pre"><span>使用 ACEi/ARB,或「三重打擊」(RASi+利尿劑+NSAID)</span></div>
-<div class="chk"><input type="checkbox" class="pre"><span>FEurea &lt;35%、尿滲透壓 &gt;500、BUN:Cr &gt;20</span></div>
-<div class="chk"><input type="checkbox" class="pre"><span>補液後迅速改善</span></div></div>
+<label class="chk"><input type="checkbox" class="pre"><span>血容量不足、嘔吐腹瀉、出血、過度利尿</span></label>
+<label class="chk"><input type="checkbox" class="pre"><span>使用 NSAIDs(含 COX-2)</span></label>
+<label class="chk"><input type="checkbox" class="pre"><span>使用 ACEi/ARB,或「三重打擊」(RASi+利尿劑+NSAID)</span></label>
+<label class="chk"><input type="checkbox" class="pre"><span>FEurea &lt;35%、尿滲透壓 &gt;500、BUN:Cr &gt;20</span></label>
+<label class="chk"><input type="checkbox" class="pre"><span>補液後迅速改善</span></label></div>
 <div><b>阻塞性(腎後性)</b>{{R5}}
-<div class="chk"><input type="checkbox" class="obs" id="obsSolit"><span>孤立腎 / 單一功能腎(於①勾選時自動勾上,只計 1 分)</span></div>
-<div class="chk"><input type="checkbox" class="obs"><span>超音波水腎或輸尿管擴張</span></div>
-<div class="chk"><input type="checkbox" class="obs"><span>腰痛、血尿、排尿困難、尿滯留</span></div>
-<div class="chk"><input type="checkbox" class="obs"><span>突發無尿或尿量劇烈波動</span></div></div></div>
+<p id="solitCarry" class="note">孤立腎背景沿用第①步，不重複輸入，也不算阻塞證據。</p>
+<label class="chk"><input type="checkbox" class="obs"><span>超音波水腎或輸尿管擴張</span></label>
+<label class="chk"><input type="checkbox" class="obs"><span>腰痛、血尿、排尿困難、尿滯留</span></label>
+<label class="chk"><input type="checkbox" class="obs"><span>突發無尿或尿量劇烈波動</span></label></div></div>
 <div class="row"><div><b>腎內性:ATN / AIN / 藥物</b>{{R12}}
-<div class="chk"><input type="checkbox" class="int"><span>胺基糖苷、vancomycin、amphotericin、cisplatin 等</span></div>
-<div class="chk"><input type="checkbox" class="int"><span>碘顯影劑暴露</span></div>
-<div class="chk"><input type="checkbox" class="int"><span>PPI、β-lactam、quinolone、allopurinol 等(AIN)</span></div>
-<div class="chk"><input type="checkbox" class="int"><span>中草藥或成分不明補充品</span></div>
-<div class="chk"><input type="checkbox" class="int"><span>休克、敗血症、長時間術中低血壓(MAP &lt;65)</span></div></div>
+<label class="chk"><input type="checkbox" class="int"><span>胺基糖苷、vancomycin、amphotericin、cisplatin 等</span></label>
+<label class="chk"><input type="checkbox" class="int"><span>碘顯影劑暴露</span></label>
+<label class="chk"><input type="checkbox" class="int"><span>PPI、β-lactam、quinolone、allopurinol 等(AIN)</span></label>
+<label class="chk"><input type="checkbox" class="int"><span>中草藥或成分不明補充品</span></label>
+<label class="chk"><input type="checkbox" class="int"><span>休克、敗血症、長時間術中低血壓(MAP &lt;65)</span></label></div>
 <div><b>腎血管性</b>{{R8}}{{R8b}}
-<div class="chk"><input type="checkbox" class="rv"><span>啟用 ACEi/ARB 後肌酐酸上升 ≥30%</span></div>
-<div class="chk"><input type="checkbox" class="rv"><span>反覆急性肺水腫、抗藥性高血壓</span></div>
-<div class="chk"><input type="checkbox" class="rv"><span>兩腎不對稱(&gt;1.5 cm)或腹部血管雜音</span></div>
-<div class="chk"><input type="checkbox" class="rv"><span>年輕發病,懷疑 FMD(搏動性耳鳴、家族史)</span></div></div></div>
+<label class="chk"><input type="checkbox" class="rv"><span>啟用 ACEi/ARB 後肌酐酸上升 ≥30%</span></label>
+<label class="chk"><input type="checkbox" class="rv"><span>反覆急性肺水腫、抗藥性高血壓</span></label>
+<label class="chk"><input type="checkbox" class="rv"><span>兩腎不對稱(&gt;1.5 cm)或腹部血管雜音</span></label>
+<label class="chk"><input type="checkbox" class="rv"><span>年輕發病,懷疑 FMD(搏動性耳鳴、家族史)</span></label></div></div>
 <button class="nextbtn" onclick="calcDDx()">分析</button><div id="ddxOut"></div></div>
 <div class="card"><h3>先天性背景:CAKUT 基因檢測分流</h3>
-<div class="row"><div><label>臨床情境</label><select id="gen" onchange="genOut()"><option value="">請選擇</option><option value="syn">症候群型(合併腎外表現)</option><option value="fam">家族性 / 近親</option><option value="sev">偶發、雙側腎實質受損或已有 CKD</option><option value="hnf">疑 HNF1B(腎囊腫、MODY、低血鎂、類 Gitelman)</option><option value="iso">單純、輕微、單側</option><option value="pre">產前 CAKUT 胎兒</option></select></div></div><div id="genOut"></div></div></section>
+<div class="row"><div><label for="gen">臨床情境</label><select id="gen" onchange="genOut()"><option value="">請選擇</option><option value="syn">症候群型(合併腎外表現)</option><option value="fam">家族性 / 近親</option><option value="sev">偶發、雙側腎實質受損或已有 CKD</option><option value="hnf">疑 HNF1B(腎囊腫、MODY、低血鎂、類 Gitelman)</option><option value="iso">單純、輕微、單側</option><option value="pre">產前 CAKUT 胎兒</option></select></div></div><div id="genOut"></div></div></section>
 
-<section id="s2"><div class="card"><h3>③ 治療方式選擇</h3>
-<label>主要病因</label><select id="cause" onchange="txOut()"><option value="">請選擇</option><option value="pre">腎前性 / 血行動力性(含 NSAID)</option><option value="obs">阻塞性</option><option value="int">腎內性(ATN / AIN / 藥物)</option><option value="rv">腎血管性 / RASi 相關</option></select>
-<div id="txOut"></div></div>
+<section id="s2"><div id="carry2" class="carry" aria-label="沿用的個案資料"></div><div class="card"><h3>③ 治療方式選擇</h3>
+<label for="cause">主要病因</label><select id="cause" onchange="txOut()"><option value="">請選擇</option><option value="pre">腎前性 / 血行動力性(含 NSAID)</option><option value="obs">阻塞性</option><option value="int">腎內性(ATN / AIN / 藥物)</option><option value="rv">腎血管性 / RASi 相關</option></select>
+<p class="note">由臨床評估後自行選擇，不由勾選數自動帶入。可回到第②步核對線索。</p><div id="txOut" aria-live="polite"></div></div>
 <div class="card"><h3>透析(RRT)時機</h3>
-<p>無傳統緊急適應症時,STARRT-AKI(2927 人)顯示 12 小時內提早啟動並不降低 90 天死亡率(43.9% 對 43.7%){{R4b}},且在出院存活者中 90 天 RRT 依賴風險較高{{R4c}}。標準策略:出現危及生命併發症,或 AKI 持續 &gt;72 小時再考慮{{R4}}。</p>
-<p class="note">孤立腎沒有亞組證據;腎臟儲備少,應更警覺持續少尿與傳統適應症。<span class="inf">推論</span></p></div>
+<p><strong>有危及生命的液體、電解質或酸鹼異常時，立即請腎臟科／重症團隊評估 KRT；不等 72 小時，也不由單一肌酐酸或尿素值決定。</strong>{{R21}}{{R5b}}</p>
+<p class="note">STARRT-AKI 在無緊急適應症的重症 AKI 病人，比較加速與標準策略，90 天死亡率 43.9% 與 43.7%；90 天存活者中仍依賴 KRT 的比例為 10.4% 與 6.0%。72 小時是標準組的試驗條件之一，不是個案固定等待門檻。{{R4}}</p></div>
 <div class="card"><h3>高風險情境的預防</h3>
 <details open><summary>碘顯影劑</summary><ul>
 <li>風險族群:eGFR &lt;30 或 AKI;eGFR 30–44 合併多個危險因子{{R9}}。</li>
-<li>高風險且無液體過載:0.9% 生理食鹽水預防性擴容(KDIGO 草案){{R9b}};對 eGFR ≤30 者補液預防的證據仍有不確定性。</li>
+<li>針對靜脈碘顯影劑，AKI 或 eGFR &lt;30、未做維持性透析者，無液體過載等禁忌時，可依院內流程評估等張生理食鹽水。{{R9}}</li>
 <li>metformin:eGFR ≤30 或 AKI 時停用,顯影劑後至少 48 小時並待 GFR 穩定再恢復{{R9c}}。</li>
-<li>ACEi/ARB 是否暫停:BC 指引僅在 AKI 或 eGFR &lt;30 時於前 24–48 小時與後 48 小時暫停{{R9c}};KDIGO 草案傾向不常規暫停(來源間有衝突){{R9b}}。</li></ul></details>
+<li>ACEi/ARB 是否暫停：依顯影途徑、血壓、容積狀態及院內流程個別化，並寫明恢復與追蹤計畫。{{R9}}{{R9c}}</li></ul></details>
 <details><summary>手術</summary><ul>
 <li>術中 MAP 維持 &gt;65 mmHg;低於 65 超過 5 分鐘與術後 AKI 一致相關{{R10}}{{R10b}}。</li>
 <li>個別化提高血壓目標未降低術後 AKI,故不宜無根據地拉高目標。</li>
@@ -116,21 +139,21 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;font-size:.8rem;color:
 <details><summary>高血壓用藥(成人孤立腎)</summary><ul>
 <li>目標多為 &lt;130/80 mmHg{{R16}}。</li>
 <li>合併白蛋白尿:首選 ACEi/ARB;加藥可用 dihydropyridine CCB。</li>
-<li>孤立腎合併腎動脈狹窄或血容量不足,ACEi/ARB 有 AKI 風險{{R16b}};開始後 5–7 天肌酐酸上升 &gt;30% 應懷疑並停藥{{R8b}}{{R16c}}。</li>
-<li>病中(sick day):嘔吐腹瀉、低血壓時暫停 ACEi/ARB。</li>
+<li>孤立腎合併腎動脈狹窄或血容量不足,ACEi/ARB 有 AKI 風險{{R16b}};起始或加量後 4 週內肌酐酸升 &gt;30% 時，評估低血容量、交互用藥或腎動脈狹窄，由臨床團隊決定處置。{{R22}}</li>
+<li>病中（sick day）：若嘔吐、腹瀉、低血壓，臨床團隊可依狀況評估暫停，並交代何時復用及複檢。{{R22}}{{R5b}}</li>
 <li>孕婦禁用 ACEi/ARB。</li></ul></details></div></section>
 
-<section id="s3"><div class="card"><h3>④ 預後風險因子</h3>
-<p class="note">分級規則:勾選任一「高」項(白蛋白尿、高血壓、eGFR &lt;90、後尿道瓣膜合併發育不全、HNF1B 等單基因病因)→ 高;勾選「無代償性肥大/合併同側 CAKUT」→ 至少中;其餘依勾選數(≥2 中,≥5 高)。對應義大利共識的低/中/高分層{{R15}}<span class="inf">推論</span>。</p>
-<div class="chk"><input type="checkbox" class="pg" data-w=""><span>孤立腎或單一功能腎{{R15g}}</span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w="mid"><span>無代償性肥大,或合併同側 CAKUT{{R15}}</span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w="major"><span>已有蛋白尿 / 白蛋白尿{{R15}}</span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w="major"><span>高血壓{{R15}}</span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w="major"><span>eGFR &lt;90(基線){{R15}}</span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w="major"><span>後尿道瓣膜合併腎發育不全{{R15g}}</span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w=""><span>腎外表現 / 症候群型 CAKUT{{R15d}}</span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w=""><span>此次 AKI 為第 2–3 期,或 3 個月後未回到基線<span class="inf">推論</span></span></div>
-<div class="chk"><input type="checkbox" class="pg" data-w="major"><span>已確診 HNF1B / PAX2 等單基因病因{{R14g}}</span></div>
+<section id="s3"><div id="carry3" class="carry" aria-label="沿用的個案資料"></div><div class="card"><h3>④ 預後風險因子</h3>
+<p class="note">僅彙整需追蹤的線索，不把勾選數當風險分數。義大利共識屬兒科先天性孤立腎，不直接套用成人或後天性孤立腎。未勾選不代表低風險。{{R15}}</p>
+<label class="chk"><input type="checkbox" class="pg" data-w="" id="pgSolit" disabled><span>孤立腎或單一功能腎（隨第①步更新）{{R15g}}</span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w="mid"><span>無代償性肥大,或合併同側 CAKUT{{R15}}</span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w="major"><span>已有蛋白尿 / 白蛋白尿{{R15}}</span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w="major"><span>高血壓{{R15}}</span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w="major"><span>eGFR &lt;90(基線){{R15}}</span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w="major"><span>後尿道瓣膜合併腎發育不全{{R15g}}</span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w=""><span>腎外表現 / 症候群型 CAKUT{{R15d}}</span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w="" id="pgAki" disabled><span>此次 AKI 第 2–3 期（隨第①步更新）</span></label><label class="chk"><input type="checkbox" class="pg" data-w=""><span>AKI 後 3 個月仍未回到基線<span class="inf">推論</span></span></label>
+<label class="chk"><input type="checkbox" class="pg" data-w="major"><span>已確診 HNF1B / PAX2 等單基因病因{{R14g}}</span></label>
 <button class="nextbtn" onclick="calcPg()">評估追蹤強度</button><div id="pgOut"></div></div>
 <div class="card"><h3>背景數據</h3><ul>
 <li>CAKUT 起始腎臟替代治療的年齡明顯偏早(平均約 30 歲,其他病因約 61 歲){{R15e}};孤立腎與後尿道瓣膜合併發育不全的透析風險 HR 分別為 2.43 與 5.1{{R15g}}。</li>
@@ -138,33 +161,31 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;font-size:.8rem;color:
 <li>單側萎縮腎的長期追蹤中約 47% 成年期出現微量白蛋白尿與晚發 eGFR 下降{{R15f}}。</li></ul>
 <p class="note">以上為族群數據,不可直接外推為個別病人的預測。</p></div></section>
 
-<section id="s4"><div class="card"><h3>⑤ 營養治療計算</h3>
-<div class="row"><div><label>體重 (kg;有平常體重可優先)</label><input type="number" min="0" id="wt" value="60"></div>
-<div><label>臨床情境</label><select id="ns"><option value="a">AKI 非高分解代謝、未透析</option><option value="b">重症 / 急性病、未接受 KRT</option><option value="c">重症、間歇性 RRT</option><option value="d">重症、CRRT / PIKRT 或高分解代謝</option><option value="e">穩定 CKD(門診,非急性期)</option></select></div>
-<div><label>參考指引</label><select id="ng"><option value="k">KDIGO 2012</option><option value="e">ESPEN 2021/2024</option><option value="a">ASPEN/SCCM 2016</option><option value="t">台灣 AKI 共識 2020</option></select></div></div>
-<button class="nextbtn" onclick="calcNut()">計算</button><div id="nutOut"></div></div>
-<div class="card"><h3>各指引蛋白質建議(g/kg/天)</h3>
-<table><tr><th>指引</th><th>非透析</th><th>間歇性透析</th><th>CRRT</th></tr>
-<tr><td>KDIGO 2012{{R13}}</td><td>0.8–1.0(非高分解代謝)</td><td>1.0–1.5</td><td>最高 1.7</td></tr>
-<tr><td>ESPEN 2021/2024{{R13b}}</td><td>無急性病況 0.8–1.0;急性/重症從 1.0 增至 1.3</td><td>1.3–1.5</td><td>1.5–1.7</td></tr>
-<tr><td>ASPEN/SCCM 2016{{R13c}}</td><td>1.2–2.0</td><td>最高 2.5</td><td>最高 2.5</td></tr>
-<tr><td>台灣共識 2020{{R13d}}</td><td>重症 1.2–2.0</td><td>未單獨列出(本工具沿用 1.2–2.0<span class="inf">推論</span>)</td><td>1.5–2.5</td></tr></table>
-<ul><li>能量:20–30 kcal/kg/天(KDIGO){{R13}};ASPEN 25–30{{R13c}}。ESPEN 建議以間接熱量測定指引{{R13f}}。穩定 CKD 門診不適用這些 AKI/重症能量數值,本工具不計算。</li>
-<li>不要為延後透析而限制蛋白質{{R13}};CRRT 損失約 0.2 g/kg/天蛋白質{{R13d}}。</li>
-<li>高蛋白益處在重症未獲證實;未接受 KRT 的 AKI,高蛋白與較高 60 天死亡率相關;不宜超過 1.5–1.7 g/kg/天{{R13e}}。</li>
-<li>AKI on CKD:急性期依 AKI 目標;穩定 CKD 才回到 0.6–0.8 g/kg/天{{R18}}(過渡時機缺乏明確指引<span class="inf">推論</span>)。</li>
-<li>監測鉀、鈉、碳酸氫鹽、磷、鎂;水分依液體平衡評估,不套用標準公式。</li></ul></div></section>
+<section id="s4"><div id="carry4" class="carry" aria-label="沿用的個案資料"></div><div class="card"><h3>⑤ 成人營養試算</h3>
+<p class="note">沿用第①步的年齡組。僅針對來源明確的情境列出成人參考量；非營養處方。{{R21}}{{R13f}}{{R22}}</p>
+<div class="row"><div><label for="wt">體重（kg，以病前平常體重或團隊確認的體重為準）</label><input type="number" min="0.01" step="any" id="wt" inputmode="decimal"></div>
+<div><label for="ns">臨床情境</label><select id="ns"><option value="">請選擇</option><option value="a">住院 AKI，非高分解代謝／無急重症，未透析</option><option value="b">急性病或重症，未接受 KRT</option><option value="c">急重症 AKI，間歇性 KRT</option><option value="d">急重症 AKI，連續或延長間歇性 KRT</option><option value="e">穩定 CKD G3–G5，未透析（非急性期）</option></select></div>
+<div><label for="ng">參考指引</label><select id="ng"><option value="">請選擇</option><option value="k">KDIGO 2012（AKI）</option><option value="e">ESPEN 2024（住院腎臟病）</option><option value="stable">KDIGO 2024（穩定 CKD）</option><option value="a">ASPEN/SCCM 2016（文獻參考）</option><option value="t">台灣 AKI 共識（文獻參考）</option></select></div></div>
+<button class="nextbtn" onclick="calcNut()">計算</button><div id="nutOut" aria-live="polite"></div></div>
+<div class="card"><h3>適用情境與安全提醒</h3>
+<ul><li>ESPEN 2024：急重症、未透析者由 1.0 g/kg/日開始、耐受下逐步增至 1.3；間歇性 KRT 1.3–1.5；CKRT／PIKRT 1.5–1.7。能量優先依間接熱量測定，非套用固定熱量。{{R13f}}</li>
+<li>穩定成人 CKD G3–G5 的 KDIGO 2024 參考量為 0.8 g/kg/日，代謝不穩定、衰弱與肌少症需另評估。不要為延後透析而限制 AKI 蛋白質。{{R22}}{{R21}}</li>
+<li>另見 ASPEN/SCCM 與台灣共識原文；本頁不以其他指引的數值填補不適用的情境。{{R13c}}{{R13d}}</li>
+<li>監測鉀、鈉、碳酸氫鹽、磷、鎂及液體平衡；合併營養不良／再餵食風險時由團隊評估。</li></ul></div></section>
 
-<section id="s5"><div class="card"><h3>⑥ 追蹤:CKD 分級與時程</h3>
-<div class="row"><div><label>eGFR (mL/min/1.73 m²)</label><input type="number" min="0" id="egfr" value="75"></div>
-<div><label>尿 ACR (mg/g)</label><input type="number" min="0" id="acr" value="20"></div>
-<div><label>異常持續時間</label><select id="dur"><option value="0">&lt;3 個月</option><option value="1">≥3 個月</option></select></div></div>
-<button class="nextbtn" onclick="calcCkd()">分級</button><div id="ckdOut"></div>
-<p class="note">G1 ≥90{{R1}};A1 ACR &lt;30、A3 ACR &gt;300 mg/g{{R1}};G2–G5 切點與 A2 區間為標準分級<span class="std">標準</span>。</p></div>
+<section id="s5"><div id="carry5" class="carry" aria-label="沿用的個案資料"></div><div class="card"><h3>⑥ 追蹤：穩態腎功能與 CKD</h3>
+<p class="note">分開看 GFR、尿白蛋白及慢性度；AKI 尚未穩定不套用成人 CKD 分級。已證實的先天性結構異常不會因 eGFR 或 ACR 正常而被排除。{{R22}}</p>
+<label class="chk"><input type="checkbox" id="newLabs"><span>這次複檢有新數值，與前面已知的檢驗分開記錄。</span></label><div class="row"><div><label for="egfr">eGFR（mL/min/1.73 m²）</label><input type="number" min="0" step="any" id="egfr" inputmode="decimal"></div>
+<div><label for="acr">尿 ACR（mg/g）</label><input type="number" min="0" step="any" id="acr" inputmode="decimal"></div>
+<div><label for="steady">肌酐酸已達穩態？</label><select id="steady"><option value="">尚未確認</option><option value="1">是，已確認穩態</option><option value="0">否，仍在變動／AKI 恢復期</option></select></div>
+<div><label for="dur">本次所用腎臟異常的慢性度</label><select id="dur"><option value="">未確認</option><option value="0">&lt;3 個月／只有近期一次</option><option value="1">已證實至少 3 個月</option></select></div></div>
+<label class="chk"><input type="checkbox" id="struct"><span>有臨床意義的腎結構異常或其他腎損傷標記（例如已由影像確認的先天性異常）。</span></label>
+<button class="nextbtn" onclick="calcCkd()">分級</button><div id="ckdOut" aria-live="polite"></div>
+<p class="note">成人 A1 &lt;30、A2 30–300、A3 &gt;300 mg/g；未填不當作正常。{{R22}}</p></div>
 <div class="card"><h3>追蹤時程</h3>
 <table><tr><th>時間點</th><th>項目</th></tr>
-<tr><td>AKI 後 3 個月內</td><td>eGFR、白蛋白尿、尿液分析、血壓、用藥檢視、病人衛教{{R3}};腎臟科至少 3 個月追蹤{{R2}}</td></tr>
-<tr><td>孤立腎,低風險(有代償性肥大)</td><td>血壓與白蛋白尿;異常再加 GFR 估算;無其他風險因子可每 5 年{{R15b}};NKF 建議腎功能與血壓至少每年{{R15c}}(來源差異大)</td></tr>
+<tr><td>AKI 後約 3 個月</td><td>確認恢復、是否新發／惡化 CKD；早期複檢依出院腎功能、電解質及病情安排，不等到 3 個月。追蹤肌酐酸／eGFR、尿 ACR、血壓及用藥。{{R21}}{{R3}}</td></tr>
+<tr><td>孤立腎,低風險(有代償性肥大)</td><td>定期監測血壓、尿白蛋白及腎功能。兒科共識與一般孤立腎衛教的時程不可互換；依年齡、結構、CKD 與本次 AKI 個別化。{{R15}}{{R15c}}</td></tr>
 <tr><td>中風險(無代償性肥大或合併 CAKUT)</td><td>加測血清肌酐酸,由兒科/腎臟科依風險追蹤{{R15}}</td></tr>
 <tr><td>高風險(GFR 降低、蛋白尿或高血壓)</td><td>依腎功能與臨床資料個別化,腎臟科長期追蹤{{R15}}</td></tr>
 <tr><td>HNF1B / 17q12 缺失</td><td>腎與膀胱超音波:確診後 12 個月,兒童每 2–3 年,成人每 3–5 年;血壓、腎功能、鎂、鉀、尿酸、UPCR;MODY5 每年 HbA1c{{R14d}}</td></tr></table>
@@ -176,140 +197,287 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;font-size:.8rem;color:
 <li>確診遺傳病因,需遺傳諮詢(生育規劃、活體親屬捐腎){{R14g}}。</li></ul></div></section>
 
 <section id="s6"><div class="card"><h3>⑦ 個案摘要</h3>
-<p class="note">彙整前面各分頁已計算的結果,可複製貼入病歷或會診單。未計算的項目會顯示「未填」。資料只在瀏覽器本機處理,不會上傳。</p>
-<button class="nextbtn" onclick="mkSum()">產生摘要</button><button class="nextbtn sec" onclick="cpSum()">複製</button><button class="nextbtn sec" onclick="window.print()">列印全部</button>
-<textarea id="sum" readonly></textarea></div></section>
+<p class="note">畫面、複製與 PDF 均使用目前輸入。只印摘要，不印整份教學內容。</p>
+<div class="actions"><button class="nextbtn" onclick="mkSum()">產生摘要</button><button class="nextbtn sec" onclick="cpSum()">複製摘要</button><button class="nextbtn sec" onclick="printSum()">列印摘要</button></div>
+<p id="copyStatus" role="status"></p><div id="summaryPreview"></div>
+<details id="copyText"><summary>展開純文字（可手動複製）</summary><label for="sum" class="sr">純文字摘要</label><textarea id="sum" readonly></textarea></details></div></section>
 </main>
-<footer><h3 id="refs">參考來源</h3><ol class="refs" id="reflist"></ol>
-<p>內容整理自前述討論引用的指引與文獻。孤立腎專屬證據有限,標示「推論」者為由一般 AKI/CKD 原則推得。指引數值可能更新。本頁為教學輔助,不能取代臨床判斷。</p></footer>
+<div id="printReport" aria-hidden="true"></div>
+<footer><details id="sources"><summary id="refs">指引與原始來源</summary><ol class="refs" id="reflist"></ol></details><p>這是教學輔助，不取代臨床判斷。沒有資料上傳、跨裝置同步或永久保存。</p></footer>
 <script>
 const REFS={"R1": ["KDIGO 腎功能與疾病命名共識(AKI/AKD/CKD、CGA 分級)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7321675/"], "R2": ["AKI 長期後果綜述(AKD 7–90 天;3 個月腎臟科追蹤)", "https://academic.oup.com/ckj/article/14/3/789/5992347"], "R3": ["AKI 後管理十大要點(KDIGO/ISN 3 個月追蹤)", "https://academic.oup.com/ckj/article/19/4/sfag104/8540295"], "R4": ["STARRT-AKI(NEJM)", "https://www.nejm.org/doi/full/10.1056/NEJMoa2000741"], "R4b": ["STARRT-AKI 試驗彙整(90 天死亡率 43.9% vs 43.7%)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8165519/"], "R4c": ["STARRT-AKI 貝氏再分析(RRT 依賴風險)", "https://d-nb.info/1272621472/34"], "R5": ["腎臟超音波於 AKI 的風險分層(孤立腎屬高風險)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11304355/"], "R5b": ["水腎與阻塞評估(阻塞孤立腎立即轉介泌尿科)", "https://www.bmus.org/static/uploads/resources/15.50_-_Pamela_Parker_-_Hydronephrosis.pdf"], "R6": ["KDIGO AKI 摘要(等張晶體液、利尿劑)", "http://www.ncbi.nlm.nih.gov/pmc/articles/4057151"], "R7": ["NSAIDs 與 AKI(Medsafe)", "https://medsafe.govt.nz/profs/PUArticles/June2013NSAIDS.htm"], "R8": ["腎血管性高血壓(CMAJ)", "https://www.cmaj.ca/content/198/41/E1562"], "R8b": ["腎動脈狹窄(StatPearls)", "https://www.ncbi.nlm.nih.gov/books/NBK430718/"], "R8c": ["腎動脈狹窄(NEJM 綜述)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4812436/"], "R9": ["ACR/NKF 碘顯影劑共識", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7525144/"], "R9b": ["KDIGO AKI/AKD 草案摘要(0.9% 生理食鹽水)", "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2027-AKI-AKD-Guideline-Public-Review-Draft-Summary-of-Recommendations-and-Practice-Points.pdf"], "R9c": ["BC 省 CKD 用藥調整(ACEi/ARB、metformin)", "https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/bcguidelines_ckd-appendixb.pdf"], "R10": ["ADQI/POQI 術後 AKI 共識", "https://www.nature.com/articles/s41581-021-00418-2"], "R10b": ["術中低血壓與術後 AKI 回顧(MAP <65)", "https://pubmed.ncbi.nlm.nih.gov/38383166/"], "R11": ["CKD 與 ESKD 疼痛處置", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7753951/pdf/nihms-1651606.pdf"], "R11b": ["外用 diclofenac 仿單(DailyMed)", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=47adc0ba-7c09-4f22-b4ba-6641929f4793"], "R11c": ["老年 CKD 鴉片類處置", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6917891"], "R12": ["CKD 用藥安全原則", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237057/"], "R12b": ["SGLT2i 處方實務(孤立腎為審慎情境)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8791327/"], "R13": ["KDIGO AKI 營養建議摘要", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4089654/"], "R13b": ["ESPEN 腎臟病營養指引(蛋白質需求表)", "https://3.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_on_clinical_nutrition_in_hospitalized_patients_with_acute_or_chronic_kidney_disease-figures.pdf"], "R13c": ["SCCM/ASPEN 2016 重症營養指引", "http://sccmmedia.sccm.org/documents/LearnICU/Guidelines/Nutrition-SCCM-ASPEN.pdf"], "R13d": ["台灣 AKI 工作小組營養共識 2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12755700/"], "R13e": ["低蛋白飲食證據與爭議(高蛋白重症分析)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12459330/"], "R13f": ["ESPEN 腎臟病營養指引(摘要)", "https://pubmed.ncbi.nlm.nih.gov/33640205/"], "R14": ["ERKNet:CAKUT 何時檢測", "https://www.erknet.org/fileadmin/files/user_upload/220614WebinarERKNetCAKUTJune2022vs3.pdf"], "R14b": ["CKD 基因檢測臨床建議(NDT)", "https://academic.oup.com/ndt/article/37/2/239/6321895"], "R14c": ["HNF1B 相關疾病", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13335107/"], "R14d": ["17q12 反覆缺失症候群 GeneReviews", "https://www.ncbi.nlm.nih.gov/books/NBK401562/"], "R14e": ["產前 CAKUT 胎兒分子診斷", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676188/"], "R14f": ["CAKUT 生命前 1000 天 WES 診斷率", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10658255/pdf/main.pdf"], "R14g": ["CAKUT 遺傳諮詢挑戰(外顯度)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11800668/"], "R15": ["先天性孤立腎共識(義大利兒童腎臟學會)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9307550/pdf/467_2022_Article_5528.pdf"], "R15b": ["邁向成年的孤立腎(Pediatr Nephrol)", "https://link.springer.com/article/10.1007/s00467-018-4085-1"], "R15c": ["NKF:Living with One Kidney", "https://www.kidney.org/kidney-topics/living-one-kidney"], "R15d": ["成人 CAKUT 亞型與腎衰竭進展(NDT 2026)", "https://academic.oup.com/ndt/article/41/3/476/8242169"], "R15e": ["腎臟科醫師的先天性腎與泌尿道異常綜述", "https://www.scielo.pt/pdf/nep/v32n4/v32n4a06.pdf"], "R15f": ["單側萎縮腎長期預後(47% 微量白蛋白尿)", "https://journals.tubitak.gov.tr/cgi/viewcontent.cgi?article=6016&context=medical"], "R15g": ["CAKUT 腎臟預後(透析 HR 2.43/5.1)", "https://iris.unibs.it/retrieve/ddc633e2-b09c-4e2e-e053-3705fe0a4c80/sanna.2009.pdf"], "R16": ["ACEi/ARB 與鉀、腎功能(CCJM)", "https://www.ccjm.org/content/86/9/601"], "R16b": ["RAS 抑制與腎血管疾病(Mount)", "https://onlinelibrary.wiley.com/doi/10.1111/j.1440-1797.2009.01246.x"], "R16c": ["KDOQI:腎動脈疾病評估", "https://kidneyfoundation.cachefly.net/professionals/KDOQI/guidelines_bp/guide_4.htm"], "R17": ["AKI 生物標記於圍手術期", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785279/"], "R17b": ["Furosemide 壓力測試與生物標記", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4520172"], "R18": ["低蛋白飲食 CKD(0.6–0.8 g/kg)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8273814/pdf/kjim-2021-197.pdf"], "R20": ["藥物與 AKI 管理(KDIGO 第 2、3 期定義)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741024/"]};
 
+Object.assign(REFS,{
+ R21:['KDIGO 2012 AKI：§2.1、表 2；§2.3.4 追蹤；§5.1 KRT','https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf#page=22'],
+ R22:['KDIGO 2024 CKD：定義、慢性度與營養','https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf'],
+ R5b:['NICE NG148：超音波與阻塞性 AKI（1.4.5–1.5.2）','https://www.nice.org.uk/guidance/ng148/chapter/recommendations#ultrasound'],
+ R13f:['ESPEN 2024 腎臟病住院營養：能量與蛋白質建議 20、40、42','https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_on_clinical_nutrition_in_hospitalized_patients_with_acute_or_chronic_kidney_disease-text.pdf']
+});
+delete REFS.R9b;
 const L={};
-L.r2=(x,n)=>{const p=Math.pow(10,n);return Math.round((x+Number.EPSILON)*p)/p};
-L.stageAKI=function(o){
- const b=o.b,c=o.c,h=o.h,u=o.u||0,r=o.r||0;
- const ratio=b>0?L.r2(c/b,3):0,diff=L.r2(c-b,2);
- let cr=null,note='';
- if(h>168){note='肌酐酸上升超過 7 天或時間不明:無法以肌酐酸標準分期,僅依尿量與是否透析判斷;請改評估 AKD/CKD 標準。'}
- else{
-  cr=0;
-  if((h<=48&&diff>=0.3)||ratio>=1.5)cr=1;
-  if(ratio>=2)cr=2;
-  if(ratio>=3||(c>=4&&((h<=48&&diff>=0.5)||ratio>=1.5)))cr=3;
+const ge=(x,y)=>x>=y||Math.abs(x-y)<=8*Number.EPSILON*Math.max(1,Math.abs(x),Math.abs(y));
+L.stageAKI=function({b,c,h,u,r,p}){
+ const paired=Number.isFinite(b)&&Number.isFinite(c);
+ const ratio=paired?c/b:null, diff=paired?c-b:null;
+ const tested=paired&&(h==='48'||h==='168');
+ let cr=null;
+ if(tested){
+  const absolute=ge(diff,0.3),relative=ge(ratio,1.5);
+  if(relative||(h==='48'&&absolute))cr=ge(ratio,3)||ge(c,4)?3:ge(ratio,2)?2:1;
+  else if(!(h==='168'&&absolute))cr=0;
  }
- if(c<b&&diff<=-0.3)note=(note?note+' ':'')+'目前肌酐酸低於基線,可能為恢復中或基線資料有誤。';
- const stage=Math.max(cr||0,u,r);
- return{stage:stage,crStage:cr,ratio:ratio,diff:diff,note:note};
+ const channels=[['肌酐酸',cr],['尿量',u],['因本次 AKI 新啟動 KRT',r],['兒科急性 eGFR 條件',p]];
+ return {stage:Math.max(0,...channels.map(([,v])=>v||0)),ratio,diff,
+  pending:channels.filter(([,v])=>v===null).map(([k])=>k),
+  gained:channels.filter(([,v])=>v>0).map(([k,v])=>k+'第 '+v+' 期')};
 };
-L.phase=function(d){return d<=7?'AKI 期(≤7 天)':(d<=90?'AKD 期(7–90 天)':'已超過 90 天,異常持續需依 CKD 標準評估')};
-L.ddx=function(o){
- const obs=o.obs+((o.solit&&!o.obsSolitChecked)?1:0);
- const arr=[['阻塞性',obs],['腎前性',o.pre],['腎內性',o.int],['腎血管性',o.rv]];
- const max=Math.max.apply(null,arr.map(a=>a[1]));
- const top=arr.filter(a=>a[1]===max&&max>0).map(a=>a[0]);
- const sorted=arr.slice().sort((a,b)=>b[1]-a[1]);
- return{scores:sorted,top:top,max:max};
-};
-L.NUT={k:{a:[0.8,1.0],b:[0.8,1.0],c:[1.0,1.5],d:[1.0,1.7],e:[0.6,0.8]},e:{a:[0.8,1.0],b:[1.0,1.3],c:[1.3,1.5],d:[1.5,1.7],e:[0.6,0.8]},a:{a:[1.2,2.0],b:[1.2,2.0],c:[1.2,2.5],d:[1.2,2.5],e:[0.6,0.8]},t:{a:[0.8,1.0],b:[1.2,2.0],c:[1.2,2.0],d:[1.5,2.5],e:[0.6,0.8]}};
-L.nutrition=function(w,s,g){
- const r=L.NUT[g][s];
- const protein=[Math.round(r[0]*w),Math.round(r[1]*w)];
- let en=null,energy=null;
- if(s!=='e'){en=g==='a'?[25,30]:[20,30];energy=[Math.round(en[0]*w),Math.round(en[1]*w)]}
- return{perKg:r,protein:protein,enKg:en,energy:energy};
-};
-L.ckd=function(e,a,d){
- const G=e>=90?'G1':e>=60?'G2':e>=45?'G3a':e>=30?'G3b':e>=15?'G4':'G5';
- const A=a<30?'A1':a<=300?'A2':'A3';
- const isCkdMarker=(e<60||a>=30);
- return{G:G,A:A,marker:isCkdMarker,dx:isCkdMarker?(d?'CKD':'AKD'):'未達'};
-};
-L.risk=function(flags){
- const n=flags.filter(f=>f.on).length;
- const major=flags.some(f=>f.on&&f.w==='major');
- const mid=flags.some(f=>f.on&&f.w==='mid');
- let level='較低';
- if(major||n>=5)level='高';else if(mid||n>=2)level='中';
- return{n:n,level:level};
-};
-L.valid=function(o){
- const err=[];
- const bad=(v,lo,hi)=>v===''||v===null||isNaN(v)||v<lo||v>hi;
- if(o.b!==undefined&&bad(o.b,0.1,30))err.push('基線肌酐酸需介於 0.1–30 mg/dL');
- if(o.c!==undefined&&bad(o.c,0.1,30))err.push('目前肌酐酸需介於 0.1–30 mg/dL');
- if(o.days!==undefined&&bad(o.days,0,3650))err.push('AKI 起始天數需 ≥0');
- if(o.w!==undefined&&bad(o.w,20,300))err.push('體重需介於 20–300 kg');
- if(o.e!==undefined&&bad(o.e,0,200))err.push('eGFR 需介於 0–200');
- if(o.a!==undefined&&bad(o.a,0,20000))err.push('ACR 需 ≥0 mg/g');
- return err;
-};
+L.ckd=(e,a)=>({
+ G:e===null?'':e>=90?'G1':e>=60?'G2':e>=45?'G3a':e>=30?'G3b':e>=15?'G4':'G5',
+ A:a===null?'':a<30?'A1':a<=300?'A2':'A3'
+});
 (function(){
+const $=id=>document.getElementById(id), q=(sel)=>[...document.querySelectorAll(sel)];
+const val=id=>$(id).value, checked=id=>$(id).checked, num=id=>val(id)===''?null:$(id).valueAsNumber;
+const opt=id=>$(id).selectedOptions[0]?.textContent||'';
+const dk=(v)=>v===''?null:Number(v);
+const f=n=>Number.isFinite(n)?new Intl.NumberFormat('zh-TW',{maximumFractionDigits:6,useGrouping:false}).format(n):'未填';
+const note=(t)=>'<small>'+t+'</small>';
 function lk(h){return h.replace(/\{\{(R\d+[a-z]?)\}\}/g,(m,k)=>REFS[k]?'<a class="src" href="'+REFS[k][1]+'" target="_blank" rel="noopener noreferrer" title="'+REFS[k][0]+'">['+k+']</a>':'')}
-const names=["① 診斷","② 鑑別病因","③ 治療選擇","④ 預後","⑤ 營養","⑥ 追蹤","⑦ 摘要"];
-const nav=document.getElementById('nav');
-names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i);b.id='nb'+i;nav.appendChild(b)});
-document.querySelectorAll('section').forEach(s=>{s.innerHTML=lk(s.innerHTML)});
-document.getElementById('reflist').innerHTML=Object.entries(REFS).map(([k,v])=>'<li id="r-'+k+'">['+k+'] <a href="'+v[1]+'" target="_blank" rel="noopener noreferrer">'+v[0]+'</a></li>').join('');
-function go(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));names.forEach((_,j)=>document.getElementById('nb'+j).classList.toggle('on',i===j));window.scrollTo(0,0)}
-go(0);
-const $=id=>document.getElementById(id);const S={};
-const num=id=>{const v=$(id).value;return v===''?NaN:+v};
-function box(c,h){return '<div class="res '+c+'">'+lk(h)+'</div>'}
-function cnt(c){return [...document.querySelectorAll('.'+c)].filter(x=>x.checked).length}
-function errBox(e){return box('bad','<b>輸入有誤</b><br>'+e.join('<br>'))}
-window.calcDx=function(){
- const b=num('cr0'),c=num('cr1'),d=num('days'),h=+$('hrs').value,u=+$('uo').value,r=+$('rrt0').value;
- const e=L.valid({b:b,c:c,days:d});if(e.length){$('dxOut').innerHTML=errBox(e);return}
- const x=L.stageAKI({b:b,c:c,h:h,u:u,r:r}),s=x.stage;let t='',ph='';
- if(s===0)t=box('ok','未達 KDIGO AKI 標準。比值 '+x.ratio.toFixed(2)+',差值 '+x.diff.toFixed(2)+' mg/dL。孤立腎仍建議追蹤血壓與白蛋白尿。'+(x.note?'<br><small>'+x.note+'</small>':''));
- else{ph=L.phase(d);t=box(s===3?'bad':(s===2?'warn':''),'<b>KDIGO AKI 第 '+s+' 期</b>(肌酐酸比值 '+x.ratio.toFixed(2)+',差值 '+x.diff.toFixed(2)+' mg/dL){{R1}}<br>時間階段:'+ph+'<br>下一步:前往「② 鑑別病因」。'+(x.note?'<br><small>'+x.note+'</small>':''))}
- if($('solit').checked&&s>0)t+=box('warn','<b>孤立腎提醒</b>:優先排除阻塞,應做腎臟超音波{{R5}};阻塞的孤立腎需立即轉介泌尿科{{R5b}}。停用腎毒性藥物並確認血容量。');
- $('dxOut').innerHTML=t;$('obsSolit').checked=$('solit').checked;
- S.dx=(s?'KDIGO AKI 第 '+s+' 期;'+ph:'未達 AKI 標準')+'(基線 Cr '+b+' → '+c+' mg/dL)';S.solit=$('solit').checked;
-};
-window.calcDDx=function(){
- const x=L.ddx({pre:cnt('pre'),obs:cnt('obs'),int:cnt('int'),rv:cnt('rv'),solit:$('solit').checked,obsSolitChecked:$('obsSolit').checked});
- const tip={腎前性:'補充或糾正血容量;停用 NSAID、利尿劑,暫停 RASi;追蹤補液反應。',阻塞性:'立即腎臟超音波(必要時 CT);孤立腎阻塞需緊急泌尿科處置。',腎內性:'停用可疑腎毒性藥物;尿沉渣與尿液分析;AIN 轉介腎臟科評估。',腎血管性:'停用 ACEi/ARB;血管影像(雙功超音波第一線,CTA/MRA 為替代);僅在考慮血管重建時才深入診斷。'};
- let h='<table><tr><th>類別</th><th>分數</th></tr>'+x.scores.map(a=>'<tr><td>'+a[0]+'</td><td>'+a[1]+'</td></tr>').join('')+'</table>';
- if(x.max===0)h+=box('','尚未勾選線索。');
- else{const tp=x.top;h+=box(tp.indexOf('阻塞性')>=0?'bad':'','<b>最符合:'+tp.join('、')+(tp.length>1?'(並列,請同時處理;阻塞性優先排除)':'')+'</b><br>'+tp.map(k=>k+':'+tip[k]).join('<br>'));
-  const rest=x.scores.filter(a=>a[1]>0&&tp.indexOf(a[0])<0);if(rest.length)h+='<p class="note">次要:'+rest.map(a=>a[0]).join('、')+'(多種機轉可並存,如三重打擊)。</p>'}
- $('ddxOut').innerHTML=h;
- if(x.max>0){const m={腎前性:'pre',阻塞性:'obs',腎內性:'int',腎血管性:'rv'};$('cause').value=m[x.top[0]];window.txOut();S.ddx=x.top.join('、')}
-};
+const box=(c,h)=>'<div class="res '+c+'">'+lk(h)+'</div>';
+const make=(tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;return e};
+const has=(ids)=>ids.some(id=>val(id)!=='');
+const names=['① 診斷','② 鑑別病因','③ 治療選擇','④ 預後','⑤ 營養','⑥ 追蹤','⑦ 摘要'], views=q('main > section');
+const active=new Set();let page=0,demo=false,alertText='',handling=false,followLab={egfr:'',acr:''};
+const results={};
+const placeholder='未填／未評估';
+const ddGroups=[['obs','阻塞性'],['pre','腎前性／血行動力性'],['int','腎內性'],['rv','腎血管性']];
+const ddClues=()=>ddGroups.map(([key,name])=>[key,name,q('#s1 input.'+key+':checked').map(x=>x.closest('label').innerText.trim())]).filter(([, ,list])=>list.length);
+const header=$('nav');
+names.forEach((t,i)=>{const b=make('button',t);b.type='button';b.id='nb'+i;b.setAttribute('aria-controls','s'+i);b.onclick=()=>go(i);header.appendChild(b)});
+views.forEach(e=>e.innerHTML=lk(e.innerHTML));
+$('reflist').innerHTML=Object.entries(REFS).map(([k,[label,url]])=>'<li>['+k+'] <a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a></li>').join('');
+function go(i){
+ page=i;
+ views.forEach((s,j)=>s.classList.toggle('on',i===j));
+ names.forEach((_,j)=>{const b=$('nb'+j);b.classList.toggle('on',i===j);if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ update();
+ window.scrollTo(0,0);
+}
+function save(key,out,tone,lead,html='',detail=''){
+ results[key]={tone,lead,detail};
+ $(out).innerHTML=box(tone,'<strong>'+lead+'</strong>'+(html?'<br>'+html:''));
+ return results[key];
+}
+function bad(id,x,min,max){return $(id).validity.badInput||(x!==null&&(!Number.isFinite(x)||x<min||x>max))}
+function triage(dx){
+ const clue=ddClues().some(([key])=>key==='obs'), possibleAKI=dx.stage>0||(Number.isFinite(num('cr0'))&&Number.isFinite(num('cr1'))&&ge(num('cr1')-num('cr0'),0.3))||Number(val('uo'))>0||val('rrt0')==='3';
+ if(checked('solit')&&(clue||possibleAKI)){
+  return clue?'優先排除阻塞：單一功能腎且有阻塞線索。疑上泌尿道阻塞應立即聯絡泌尿科，不等分期或評分。':'優先排除阻塞：單一功能腎合併疑似或已符合 AKI。若疑上泌尿道阻塞，立即聯絡泌尿科。';
+ }
+ if(clue&&(possibleAKI||q('.obs:checked').some(x=>x.closest('label').innerText.includes('突發無尿'))))return '優先核對泌尿道阻塞：有阻塞線索，不等其他病因比較。疑合併感染或急性惡化請緊急評估。';
+ return '';
+}
+function dxOut(){
+ const b=num('cr0'),c=num('cr1'),h=val('hrs'),d=num('days'), age=val('agegroup'),r=val('rrt0');
+ const invalidCr=bad('cr0',b,.01,50)||bad('cr1',c,.01,50);
+ const invalidDays=bad('days',d,0,36500)||(d!==null&&!Number.isInteger(d));
+ const base=b!==null||c!==null?'基線 '+f(b)+' → 目前 '+f(c)+' mg/dL':'肌酐酸未填';
+ const x=L.stageAKI({b:invalidCr?null:b,c:invalidCr?null:c,h,u:dk(val('uo')),r:r==='maintenance'?null:dk(r),p:age==='child'?dk(val('pedEgfr')):0});
+ alertText=triage(x);
+ if(age==='neo')return {...save('dx','dxOut','warn','新生兒需適用新生兒 AKI 判準，不由本工具自動分期。','請依兒科腎臟科流程確認。',base),stage:0};
+ if(!age)return {...save('dx','dxOut','warn','判定仍缺資料：請先選擇年齡組。','已知數值不會因此清除。',base),stage:0};
+ if(r==='maintenance')return {...save('dx','dxOut','warn','不可把原有維持性透析視為本次 AKI 新啟動 KRT。','此情境請由腎臟團隊個別判讀，不套用本計算。',base),stage:0};
+ const pending=x.pending.length>0,lead=x.stage?'KDIGO AKI 第 '+x.stage+' 期'+(pending&&x.stage<3?'（至少；有未評估項目）':''):pending?'AKI 判定仍缺資料，不能排除。':'目前輸入未達 KDIGO AKI 判準。';
+ const metrics=x.ratio!==null?'；比值 '+f(x.ratio)+'，差值 '+f(x.diff)+' mg/dL':'';
+ const time=d!==null&&!invalidDays&&x.stage?'；距本次起始 '+f(d)+' 天'+(d>7?'（若異常仍持續，另評估 AKD／CKD 時程）':''):'';
+ const basis=x.gained.length?'；依 '+x.gained.join('、'):'';
+ const missing=pending?'；未能判讀：'+x.pending.join('、'):'';
+ const badData=(invalidCr?'；肌酐酸超出輸入範圍，未採用':'')+(invalidDays?'；起始天數須為非負整數，未採用':'');
+ const detail=(invalidCr?'肌酐酸無效':base+metrics)+basis+time+missing+badData;
+ const tone=x.stage===3?'bad':x.stage||pending?'warn':'ok';
+ return {...save('dx','dxOut',tone,lead,detail+'{{R21}}',detail),stage:x.stage};
+}
+const TIP={obs:'依臨床急迫性安排泌尿道影像；疑孤立腎阻塞、膿腎等依緊急流程。{{R5b}}',pre:'先核對血容量、灌流、出入量與用藥；依評估決定是否需要補液或調整用藥。{{R21}}',int:'核對暴露、尿液／沉渣及腎病史；按情況轉介腎臟科。',rv:'核對血壓、藥物變更時間和肌酐酸趨勢；必要時由專科評估血管影像。'};
+function ddOut(){
+ const rows=ddClues();
+ if(!rows.length)return save('ddx','ddxOut','','未勾選病因線索；不能因此排除病因。',alertText?'請依頁首的阻塞提示評估。':'可繼續收集病史與檢查。');
+ const detail=rows.map(([,name,clues])=>name+'：'+clues.join('、')).join('；');
+ const html='<ul>'+rows.map(([k,n,t])=>'<li><b>'+n+'</b>：'+t.join('、')+'。'+TIP[k]+'</li>').join('')+'</ul>';
+ const lead=alertText?'優先排除阻塞，其他病因可並存。':'已選線索：'+rows.map(([,n])=>n).join('、')+'；不以勾選數定病因。';
+ return save('ddx','ddxOut',alertText?'warn':'',lead,html,detail);
+}
 const GEN={syn:['高','NGS panel/外顯子(須含 CNV 偵測);有發展遲緩優先 CMA。診斷率約 34.4%{{R14}}。'],fam:['高','MPS 虛擬基因 panel;可先做 SNP array 找致病 CNV{{R14}}。'],sev:['高','NGS panel 或外顯子;ERKNet 建議以優先的 7 個基因清單過濾;生命前 1000 天診斷的 CAKUT 族群 WES 診斷率約 25%{{R14f}}。'],hnf:['高','HNF1B 定序加 MLPA 或 CMA;單靠定序會漏 17q12 缺失,HNF1B 異常約 50% 為缺失{{R14b}}{{R14c}}。'],iso:['低','一般不常規檢測;單純型診斷率僅約 3.2%{{R14}}。'],pre:['中','微陣列為第一線(核型正常者額外增加 >3.8% CNV 檢出);單純型胎兒 WES 檢出約 7.3%{{R14e}}。']};
-window.genOut=function(){const v=$('gen').value;if(!v){$('genOut').innerHTML='';return}
- $('genOut').innerHTML=box(GEN[v][0]==='低'?'':'ok','<b>檢測優先度:'+GEN[v][0]+'</b><br>'+GEN[v][1]+'<br><small>確診後:對父母做針對性檢測並提供遺傳諮詢;注意表現度變異與不完全外顯{{R14g}}。CMA/核型陰性時可進一步做外顯子定序。</small>');
- S.gen=$('gen').options[$('gen').selectedIndex].text+' → 優先度 '+GEN[v][0]};
-const TX={pre:'<ul><li>停用 NSAIDs、利尿劑,暫停 ACEi/ARB{{R7}}。</li><li>血行動力支持與補液(無出血性休克時優先等張晶體液){{R6}}。</li><li>NSAID 相關 AKI 通常停藥後可逆。</li><li>除處理容積過載外不使用利尿劑治療 AKI{{R6}}。</li></ul>',obs:'<ul><li>腎臟超音波;疑膿腎者 6 小時內{{R5b}}。</li><li>阻塞的孤立腎:立即轉介泌尿科{{R5b}}。</li><li>解除阻塞後注意水電解質與阻塞後利尿<span class="inf">推論</span>。</li></ul>',int:'<ul><li>移除並避免腎毒性藥物;檢視用藥,改用較低腎毒性者{{R12}}。</li><li>疑 AIN:停用 PPI、β-lactam、NSAID 等可疑藥物,轉介腎臟科評估。</li><li>支持性照護,監測肌酐酸、尿量、電解質。</li></ul>',rv:'<ul><li>停用 ACEi/ARB;肌酐酸上升 >30% 持續則懷疑 RAS{{R16c}}。</li><li>無創血管影像:雙功超音波第一線,CTA/MRA 為替代{{R8}}。</li><li>僅在考慮血管重建時才深入診斷。</li></ul>'};
-window.txOut=function(){const v=$('cause').value;$('txOut').innerHTML=v?box('','<b>處置要點</b>'+TX[v]+'<small>所有類型:確保血容量與灌流壓、停用不必要腎毒性藥物{{R6}}、監測肌酐酸/尿量/電解質。</small>'):'';S.cause=v?$('cause').options[$('cause').selectedIndex].text:''};
-window.calcPg=function(){
- const fl=[...document.querySelectorAll('.pg')].map(x=>({on:x.checked,w:x.getAttribute('data-w')}));
- const x=L.risk(fl),c=x.level==='高'?'bad':(x.level==='中'?'warn':'ok');
- $('pgOut').innerHTML=box(c,'<b>勾選 '+x.n+' 項 → 追蹤強度:'+x.level+'</b><br>'+(x.level==='高'?'建議腎臟科長期追蹤,積極控制血壓與白蛋白尿,AKI 後 3 個月內評估,避免腎毒性藥物。':x.level==='中'?'建議至少每年追蹤血壓、白蛋白尿與肌酐酸/eGFR,並於 AKI 後 3 個月內評估。':'維持血壓與白蛋白尿的定期監測;AKI 後仍需 3 個月內追蹤。')+'<br><small>簡易篩選分級<span class="inf">推論</span>,非經驗證的預測模型。</small>');S.pg='風險因子 '+x.n+' 項 → 追蹤強度 '+x.level};
-window.calcNut=function(){const w=num('wt'),s=$('ns').value,g=$('ng').value;
- const e=L.valid({w:w});if(e.length){$('nutOut').innerHTML=errBox(e);return}
- const x=L.nutrition(w,s,g),r=x.perKg;
- let h='<b>蛋白質:'+r[0]+'–'+r[1]+' g/kg/天 → '+x.protein[0]+'–'+x.protein[1]+' g/天</b><br>';
- h+=x.energy?'<b>能量:'+x.enKg[0]+'–'+x.enKg[1]+' kcal/kg/天 → '+x.energy[0]+'–'+x.energy[1]+' kcal/天</b>':'<b>能量:</b>穩定 CKD 門診不適用 AKI/重症能量數值,請依個別評估。';
- if(s==='e')h+='<br><small>穩定 CKD 的低蛋白數值(0.6–0.8){{R18}}不適用於急性病或 AKI 期。</small>';
- if(g==='a'||g==='t')h+='<br><small>此指引上限較高;近期試驗未證實高蛋白益處,建議保守{{R13e}}。</small>';
- if(s==='c'||s==='d')h+='<br><small>透析損失約 0.2 g/kg/天{{R13d}},已隱含在範圍內。</small>';
- if(g==='t'&&s==='c')h+='<br><small>台灣共識未單獨列出間歇性透析數值,此處沿用重症範圍<span class="inf">推論</span>。</small>';
- if(g==='k'&&s==='b')h+='<br><small>KDIGO 未單獨列出重症未透析族群,此處沿用非高分解代謝數值<span class="inf">推論</span>。</small>';
- $('nutOut').innerHTML=box('',h);S.nut=$('ns').options[$('ns').selectedIndex].text+'/'+$('ng').options[$('ng').selectedIndex].text+':蛋白質 '+x.protein[0]+'–'+x.protein[1]+' g/天'+(x.energy?';能量 '+x.energy[0]+'–'+x.energy[1]+' kcal/天':'')+'(體重 '+w+' kg)'};
-window.calcCkd=function(){const e=num('egfr'),a=num('acr'),d=+$('dur').value;
- const er=L.valid({e:e,a:a});if(er.length){$('ckdOut').innerHTML=errBox(er);return}
- const x=L.ckd(e,a,d);let t='<b>CGA 分級:'+x.G+' / '+x.A+'</b>{{R1}}<br>';
- if(!x.marker)t+='未達 CKD 標準(GFR ≥60 且 ACR <30)。';
- else if(!d)t+='異常持續 <3 個月:屬 AKD,尚不能診斷 CKD;3 個月後重複檢測。';
- else t+='異常持續 ≥3 個月:符合 CKD 診斷。';
- $('ckdOut').innerHTML=box(x.marker&&d?'warn':'ok',t+'<br><small>孤立腎常因代償性肥大使 eGFR 看似正常,白蛋白尿與血壓是更早的訊號<span class="inf">推論</span>。</small>');
- S.ckd=x.G+'/'+x.A+(x.marker?(d?',符合 CKD':',AKD 範疇(<3 個月)'):',未達 CKD')+'(eGFR '+e+',ACR '+a+')'};
-window.mkSum=function(){const f=x=>x||'未填';
- $('sum').value='【孤立腎 / AKI 決策輔助摘要】\n日期:'+new Date().toLocaleDateString('zh-TW')+'\n\n1. 診斷:'+f(S.dx)+(S.solit?'(孤立腎)':'')+'\n2. 鑑別病因:'+f(S.ddx)+'\n   基因檢測分流:'+f(S.gen)+'\n3. 主要處置方向:'+f(S.cause)+'\n4. 預後/追蹤強度:'+f(S.pg)+'\n5. 營養:'+f(S.nut)+'\n6. CKD 分級:'+f(S.ckd)+'\n\n追蹤:AKI 後 3 個月內評估 eGFR、白蛋白尿、尿液分析、血壓、用藥檢視。\n避免:NSAIDs、腎毒性藥物;病中暫停 ACEi/ARB;顯影劑與手術前依院內規範預防。\n\n註:本摘要由教學輔助工具產生,標示「推論」之項目缺乏孤立腎直接證據,不能取代臨床判斷。'};
-window.cpSum=function(){const x=$('sum');x.select();document.execCommand('copy')};
+function genetics(){
+ const v=val('gen'),p=GEN[v];
+ if(!p){delete results.gen;$('genOut').replaceChildren();return}
+ save('gen','genOut','','基因評估優先度 '+p[0],p[1]+'<br>'+note('檢測範圍及結果由遺傳／腎臟團隊確認。'),opt('gen'));
+}
+function txOut(){
+ const v=val('cause');
+ if(!v){delete results.cause;$('txOut').innerHTML=alertText?box('warn','尚未確認主要病因。不要因尚未選擇而延誤阻塞評估。'):'';return}
+ save('cause','txOut',v==='obs'?'warn':'','已選處置方向：'+opt('cause'),TIP[v]+'<br>'+note('核對血容量、腎毒性用藥、尿量與電解質。此為教學提示，非處方。{{R21}}'));
+}
+function riskOut(dx){
+ $('pgSolit').checked=checked('solit');
+ $('pgAki').checked=dx.stage>=2;
+ const items=q('.pg:checked').filter(e=>e.id!=='pgSolit');
+ if(!items.length)return save('pg','pgOut','warn','未有足夠資料判斷追蹤強度。','請確認血壓、尿白蛋白／蛋白尿、穩定腎功能與結構病史；勿把未填當低風險。');
+ const strong=items.some(e=>e.dataset.w==='major'||e.id==='pgAki');
+ const t=strong?'有需加強追蹤的線索':'依選取線索安排追蹤';
+ const d=items.map(e=>e.closest('label').querySelector('span').textContent.replace(/\[R\d+[a-z]?\]/g,'').trim()).join('、');
+ return save('pg','pgOut',strong?'warn':'',t,d+'。依年齡與臨床資料安排回診；不使用未驗證分數。',d);
+}
+const NUT={ k:{a:[0.8,1.0],c:[1,1.5]},e:{a:[0.8,1.0],b:[1,1.3],c:[1.3,1.5],d:[1.5,1.7]},stable:{e:[0.8,0.8]}};
+function nutOut(){
+ const w=num('wt'),s=val('ns'),g=val('ng'),a=val('agegroup');
+ if(a!=='adult')return save('nut','nutOut','warn','成人營養試算暫停。','此頁不套用於未確認年齡、兒童或新生兒；請由營養團隊評估。');
+ if(bad('wt',w,.01,300)||w===null||!s||!g)return save('nut','nutOut','warn','營養試算待補資料。','請核對體重、臨床情境與參考指引。');
+ if(val('rrt0')==='3'&&['a','b','e'].includes(s))return save('nut','nutOut','warn','治療狀態有矛盾，先不試算。','第①步記錄本次 AKI 已新啟動 KRT，請核對目前模式／是否已停止與恢復狀態。若情境已變更，先由團隊個別評估。');
+ if((s==='e'&&(val('steady')==='0'||(checked('newLabs')||currentDx.stage>0)&&val('steady')!=='1'))||val('rrt0')==='maintenance')return save('nut','nutOut','warn','先核對是否適用此試算。','代謝或肌酐酸未穩定、或長期透析的病人，不套用此穩定非透析或急性 KRT 試算。');
+ const r=NUT[g]?.[s];
+ if(!r)return save('nut','nutOut','warn','此指引與情境不提供自動試算。','請選對應指引，或由營養團隊評估。KDIGO 2012 對 CKRT／高分解代謝列的是上限而非固定目標。{{R21}}{{R13f}}');
+ const range=(a,b)=>a===b?f(a):f(a)+'–'+f(b);
+ const prot='蛋白質 '+range(...r)+' g/kg/日 → '+range(...r.map(x=>Math.round(x*w)))+' g/日';
+ const en=g==='e'?'能量：優先依間接熱量測定，不套用固定 kcal/kg 公式。{{R13f}}':g==='k'?'能量：KDIGO 2012 參考 20–30 kcal/kg/日 → '+range(Math.round(20*w),Math.round(30*w))+' kcal/日；依病程調整。{{R21}}':'門診能量需求另依營養狀態個別評估。{{R22}}';
+ const refText=g==='e'?en.replace('{{R13f}}',''):en.replace(/\{\{R\d+\}\}/g,'');
+ return save('nut','nutOut','',prot,'體重 '+f(w)+' kg；'+opt('ng')+'。<br>'+en,f(w)+' kg；'+opt('ng')+'；'+refText);
+}
+function ckdOut(){
+ const e=num('egfr'),a=num('acr'),d=val('dur'),s=val('steady'),st=checked('struct');
+ const originalLabs=checked('newLabs')&&has(['baseEgfr','baseAcr'])?'；先前已知 eGFR '+f(num('baseEgfr'))+'、ACR '+f(num('baseAcr'))+' mg/g':'';
+ const labs='eGFR '+f(e)+' mL/min/1.73 m²；ACR '+f(a)+' mg/g'+(checked('newLabs')?'（這次複檢）':'（沿用已知資料）')+originalLabs;
+ if(bad('egfr',e,0,200)||bad('acr',a,0,50000))return save('ckd','ckdOut','bad','檢驗值超出本工具輸入範圍。','請核對數值與單位。');
+ if(val('agegroup')!=='adult')return save('ckd','ckdOut','warn','先確認成人適用性，不套用成人 CKD 分級。','兒科依年齡與病因由專科判讀。',labs);
+ if(s!=='1'){
+  const lead=s==='0'?'肌酐酸未達穩態，不套用 eGFR 進行 CKD 分級。':'尚未確認穩態，不套用 CKD 分級。';
+  return save('ckd','ckdOut','warn',lead,labs+(st?'；已知的結構／腎損傷標記另行以病史評估。':'；不能以急性期一次檢驗判定慢性度。')+'{{R22}}',labs);
+ }
+ const x=L.ckd(e,a),marker=(e!==null&&e<60)||(a!==null&&a>=30)||st;
+ const buckets=(x.G||'G 未評估')+' ／ '+(x.A||'ACR 未填，A 未評估');
+ const lead=marker&&d==='1'?'符合 CKD 慢性度與腎臟異常條件。':marker?'有異常，尚未證實 CKD 慢性度。':(e===null||a===null?'資料未齊，不能排除 CKD。':'eGFR／ACR 未達異常門檻；仍須核對其他腎損傷標記。');
+ const detail=buckets+'；'+labs+(st?'；有結構異常或其他腎損傷標記':'');
+ return save('ckd','ckdOut',marker?'warn':'',lead,detail+'。{{R22}}',detail);
+}
+function setSynced(id,value){$(id).value=value;}
+function sync(id){
+ if(id==='wt')setSynced('baseWt',val('wt'));
+ if(id==='baseWt')setSynced('wt',val('baseWt'));
+ if(id==='newLabs'){
+  for(const k of ['egfr','acr'])setSynced(k,checked('newLabs')?followLab[k]:val(k==='egfr'?'baseEgfr':'baseAcr'));
+ }
+ for(const [k,base] of [['egfr','baseEgfr'],['acr','baseAcr']]){
+  if(id===k){if(checked('newLabs'))followLab[k]=val(k);else setSynced(base,val(k));}
+  if(id===base&&!checked('newLabs'))setSynced(k,val(base));
+ }
+}
+function carry(dx){
+ const pieces=[];
+ if(val('agegroup'))pieces.push(opt('agegroup'));
+ if(checked('solit'))pieces.push('單一功能腎');
+ if(num('cr0')!==null||num('cr1')!==null)pieces.push('Cr '+f(num('cr0'))+' → '+f(num('cr1'))+' mg/dL');
+ if(dx.stage)pieces.push('AKI 第 '+dx.stage+' 期'+(dx.lead.includes('至少')?'（至少）':''));
+ if(val('uo'))pieces.push('尿量：'+opt('uo'));
+ if(val('rrt0'))pieces.push(opt('rrt0'));
+ if(val('days'))pieces.push('AKI 起始後 '+f(num('days'))+' 天');
+ if(val('wt'))pieces.push('體重 '+f(num('wt'))+' kg');
+ if(val('baseEgfr'))pieces.push('已知 eGFR '+f(num('baseEgfr')));
+ if(val('baseAcr'))pieces.push('已知 ACR '+f(num('baseAcr'))+' mg/g');
+ $('solitCarry').textContent=checked('solit')?'已由第①步帶入：單一功能腎。不把解剖背景當作阻塞證據。':'孤立腎背景沿用第①步，不在此重複輸入。';
+ for(let i=1;i<=5;i++){
+  const host=$('carry'+i);host.replaceChildren(make('strong','沿用個案資料'));
+  const strip=make('div');strip.className='chips';
+  for(const p of pieces)strip.append(make('span',p));
+  if(!pieces.length)strip.append(make('span','第①步尚無可帶入的資料'));
+  host.append(strip);
+  if(i>1){const dd=ddClues();const p=make('p',dd.length?'已選病因線索：'+dd.map(([,n,l])=>n+'（'+l.join('、')+'）').join('；'):'第②步尚未勾選線索。');host.append(p);}
+  const back=make('button','回診斷修正共用資料');back.type='button';back.className='linkBtn';back.onclick=()=>go(0);host.append(back);
+ }
+}
+function apply(name){active.add(name);update()}
+window.calcDx=()=>apply('dx');window.calcDDx=()=>apply('ddx');window.genOut=()=>update();window.txOut=()=>update();
+window.calcPg=()=>apply('pg');window.calcNut=()=>apply('nut');window.calcCkd=()=>apply('ckd');
+let currentDx={stage:0};
+function update(forReport=false){
+ if(handling)return;
+ handling=true;
+ try{
+  $('pedBox').hidden=val('agegroup')!=='child';
+  $('casekind').textContent=demo?'虛構示範':'';
+  currentDx=dxOut();
+  if(!active.has('dx')&&!has(['cr0','cr1','uo','rrt0','days','pedEgfr'])){$('dxOut').replaceChildren();delete results.dx;}
+  $('urgent').innerHTML=alertText?box('bad','<strong>'+alertText+'</strong> {{R5b}}'):'';
+  carry(currentDx);
+  if(active.has('ddx')||ddClues().length||alertText)ddOut();else{$('ddxOut').replaceChildren();delete results.ddx;}
+  genetics();txOut();
+  const risk=riskOut(currentDx);if(!active.has('pg')&&!q('.pg:not(#pgSolit):checked').length){$('pgOut').replaceChildren();delete results.pg;}
+  if(active.has('nut')||has(['wt','ns','ng']))nutOut();else{$('nutOut').replaceChildren();delete results.nut;}
+  if(active.has('ckd')||has(['egfr','acr','dur','steady'])||checked('struct'))ckdOut();else{$('ckdOut').replaceChildren();delete results.ckd;}
+  if(page===6||forReport)renderReport();
+ }finally{handling=false;}
+}
+const groups=[
+ ['判讀重點',[['AKI 分期','dx'],['追蹤強度','pg']]],
+ ['鑑別與處置',[['病因線索','ddx'],['主要處置方向','cause'],['基因檢測分流','gen']]],
+ ['營養與追蹤',[['營養參考','nut'],['腎功能與白蛋白尿','ckd']]]
+];
+function renderReport(){
+ const article=make('article');article.className='report';article.id='report';
+ const title='孤立腎／CAKUT 與 AKI 評估摘要', stamp=new Date().toLocaleDateString('zh-TW')+'｜v3.1'+(demo?'｜虛構示範，不可作為病歷':'');
+ const txt=['【'+title+'】',stamp];
+ article.append(make('h2',title));
+ const m=make('p',stamp);m.className='report-meta';article.append(m);
+ if(alertText){const a=make('div',alertText);a.className='report-alert';article.append(a);txt.push('',alertText);}
+ const meta=make('p',[val('agegroup')?opt('agegroup'):'年齡組未填',checked('solit')?'已知單一功能腎':'單一功能腎未註記',val('rrt0')?opt('rrt0'):'KRT 狀態未填'].join('｜'));meta.className='report-meta';article.append(meta);txt.push(meta.textContent);
+ for(const [heading,fields] of groups){
+  const block=make('div');block.className='report-block';block.append(make('h3',heading));txt.push('',heading);
+  const table=make('table'),tbody=make('tbody');table.append(tbody);
+  for(const [label,key] of fields){
+   const row=make('tr'),th=make('th',label),td=make('td');th.scope='row';
+   const item=results[key], lead=make('div',item?.lead||placeholder);lead.className='lead '+(item?.tone==='bad'?'danger':item?.tone==='warn'?'attention':'');td.append(lead);
+   if(item?.detail)td.append(make('small',item.detail));
+   txt.push(label+'：'+lead.textContent+(item?.detail?' '+item.detail:''));
+   row.append(th,td);tbody.append(row);
+  }
+  block.append(table);article.append(block);
+ }
+ const plan='後續：若本次為 AKI，依病情提早複檢；起始後約 3 個月評估腎功能、尿 ACR、血壓與用藥。教學輔助，不取代臨床判斷。';
+ const after=make('p',plan);after.className='report-note';article.append(after);txt.push('',plan);
+ $('summaryPreview').replaceChildren(article);
+ const print=article.cloneNode(true);print.removeAttribute('id');$('printReport').replaceChildren(print);
+ $('sum').value=txt.join('\n');
+}
+window.mkSum=()=>{update(true);$('copyStatus').textContent='摘要已用最新資料更新。';};
+window.cpSum=async()=>{
+ update(true);
+ const t=$('sum');try{await navigator.clipboard.writeText(t.value);$('copyStatus').textContent='已複製目前摘要。';}
+ catch{
+  $('copyText').open=true;t.focus();t.select();
+  try{if(document.execCommand('copy')){$('copyStatus').textContent='已複製目前摘要。';return}}catch{}
+  $('copyStatus').textContent='無法自動複製，已選取文字，請使用系統複製。';
+ }
+};
+window.printSum=()=>{update(true);window.print();};
+window.addEventListener('beforeprint',()=>update(true));
+function edited(e){
+ const t=e.target;if(!t.matches('main input, main select'))return;
+ $('copyStatus').textContent='';sync(t.id);update();
+}
+document.addEventListener('input',edited);document.addEventListener('change',edited);
+const filled=()=>q('main input:not(:disabled),main select').some(x=>x.type==='checkbox'?x.checked:x.value!==(x.id==='hrs'?'999':''));
+function reset(ask=true){
+ if(ask&&filled()&&!window.confirm('清除目前頁面的個案輸入與摘要？此操作無法復原。'))return false;
+ q('main input,main select').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=x.id==='hrs'?'999':''});
+ active.clear();followLab={egfr:'',acr:''};demo=false;$('copyStatus').textContent='';$('copyText').open=false;go(0);return true;
+}
+$('clear').onclick=()=>reset();
+$('demo').onclick=()=>{
+ if(!reset())return;
+ demo=true;
+ for(const [k,v] of Object.entries({agegroup:'adult',cr0:'3.65',cr1:'4',days:'2',hrs:'48',uo:'0',rrt0:'0',baseWt:'60',baseEgfr:'18',baseAcr:'42'}))setSynced(k,v);
+ for(const k of ['baseWt','baseEgfr','baseAcr'])sync(k);
+ $('solit').checked=true;q('.obs')[0].checked=true;active.add('dx');go(0);
+};
+go(0);
 })();
 </script>
 </body></html>
